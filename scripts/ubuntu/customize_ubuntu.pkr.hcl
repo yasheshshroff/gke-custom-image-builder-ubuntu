@@ -87,4 +87,10 @@ build {
     pause_before = "30s"
     inline       = ["echo 'Instance rebooted successfully.'"]
   }
+
+  # Yash: added from https://github.com/yasheshshroff/gke-custom-image-builder-ubuntu
+  provisioner "shell" {
+    script = "install_cuda_toolkit.sh"    
+    execute_command = "sudo /bin/bash {{.Path}}"
+  }
 }

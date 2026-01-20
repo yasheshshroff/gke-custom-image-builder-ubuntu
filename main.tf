@@ -96,6 +96,12 @@ resource "google_storage_bucket_object" "setup_kernel_params_script" {
   source = "${path.module}/scripts/ubuntu/setup_kernel_params.sh"
 }
 
+# Yash: Update main.tf to upload the script to GCS. To ensure the install_cuda_toolkit.sh script is available in the Cloud Build environment, you must add a google_storage_bucket_object resource to your main.tf file, similar to the other script uploads. For example:
+resource "google_storage_bucket_object" "install_cuda_toolkit_script" {
+  bucket = google_storage_bucket.imagebuild_scripts.name
+  name   = "ubuntu_scripts/install_cuda_toolkit.sh"
+  source = "${path.module}/scripts/ubuntu/install_cuda_toolkit.sh"
+}
 
 # Module to define the Cloud Build pipeline for the Ubuntu image
 module "gke-ubuntu-image-pipeline" {
